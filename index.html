@@ -1,232 +1,290 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificate Mechanical Production Course</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0; padding: 0;
-        background-color: #f2f2f2;
-        line-height: 1.6;
-    }
-    header {
-        background-color: #004080;
-        color: white;
-        padding: 20px;
-        text-align: center;
-    }
-    nav {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        background-color: #0066cc;
-    }
-    nav a {
-        color: white;
-        padding: 12px 20px;
-        text-decoration: none;
-        font-weight: bold;
-        cursor: pointer;
-    }
-    nav a:hover {
-        background-color: #004080;
-    }
-    section {
-        max-width: 1000px;
-        margin: 10px auto;
-        padding: 20px;
-        background-color: white;
-        border-radius: 5px;
-    }
-    h2 { color: #004080; }
-    h3 { color: #0066cc; }
-    .tabcontent { display: none; padding-top: 10px; }
-    .tab button.active { background-color: #004080; color: white; }
-    img { max-width: 100%; margin: 10px 0; border-radius: 5px; }
-    .collapsible {
-        background-color: #e0e0e0;
-        color: #004080;
-        cursor: pointer;
-        padding: 10px;
-        width: 100%;
-        border: none;
-        text-align: left;
-        outline: none;
-        font-size: 16px;
-        border-radius: 5px;
-        margin-top: 10px;
-    }
-    .activeCollapsible, .collapsible:hover { background-color: #004080; color: white; }
-    .content {
-        padding: 0 10px;
-        display: none;
-        overflow: hidden;
-        background-color: #f9f9f9;
-        border-left: 3px solid #004080;
-        border-radius: 5px;
-        margin-bottom: 10px;
-    }
-    footer {
-        background-color: #004080;
-        color: white;
-        text-align: center;
-        padding: 15px;
-        margin-top: 10px;
-    }
-    /* WhatsApp Floating Button */
-    .whatsapp-button {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        width: 60px;
-        height: 60px;
-        z-index: 100;
-        animation: bounce 2s infinite;
-    }
-    .whatsapp-button img {
-        width: 100%;
-        height: 100%;
-    }
-    @keyframes bounce {
-        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-        40% { transform: translateY(-15px); }
-        60% { transform: translateY(-7px); }
-    }
-</style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}body{ font-family:Arial, sans-serif; background:#f2f5f9; color:#222; line-height:1.6; }
+
+header{ background:linear-gradient(135deg,#003366,#0066cc); color:white; padding:30px 20px; text-align:center; }
+
+header h1{ font-size:2.2rem; margin-bottom:10px; }
+
+header p{ font-size:1rem; }
+
+nav{ background:#004080; display:flex; justify-content:center; flex-wrap:wrap; position:sticky; top:0; z-index:1000; }
+
+nav a{ color:white; text-decoration:none; padding:15px 20px; font-weight:bold; transition:0.3s; }
+
+nav a:hover{ background:#0066cc; }
+
+.hero{ padding:50px 20px; text-align:center; background:white; }
+
+.hero h2{ color:#004080; margin-bottom:15px; font-size:2rem; }
+
+.hero p{ max-width:900px; margin:auto; font-size:1.1rem; }
+
+.container{ width:95%; max-width:1200px; margin:20px auto; }
+
+.card{ background:white; padding:25px; margin-bottom:20px; border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+
+.card h2{ color:#004080; margin-bottom:15px; }
+
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+
+.unit-box{ background:#f8fbff; border-left:5px solid #0066cc; padding:20px; border-radius:10px; transition:0.3s; }
+
+.unit-box:hover{ transform:translateY(-5px); }
+
+.unit-box h3{ color:#003366; margin-bottom:10px; }
+
+.unit-box ul{ margin-left:20px; }
+
+.machine-gallery{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+
+.machine{ background:#f9f9f9; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+
+.machine img{ width:100%; height:220px; object-fit:cover; }
+
+.machine h3{ padding:10px; color:#004080; }
+
+.machine p{ padding:0 10px 15px; }
+
+.notes-box{ background:#eef6ff; border-left:5px solid #004080; padding:20px; margin-bottom:15px; border-radius:10px; }
+
+.notes-box h3{ margin-bottom:10px; color:#003366; }
+
+footer{ background:#003366; color:white; text-align:center; padding:20px; margin-top:30px; }
+
+.whatsapp-button{ position:fixed; right:20px; bottom:20px; background:#25D366; color:white; width:65px; height:65px; border-radius:50%; display:flex; justify-content:center; align-items:center; font-size:35px; text-decoration:none; box-shadow:0 4px 10px rgba(0,0,0,0.3); animation:bounce 2s infinite; z-index:999; }
+
+@keyframes bounce{ 0%,20%,50%,80%,100%{transform:translateY(0);} 40%{transform:translateY(-15px);} 60%{transform:translateY(-7px);} }
+
+.contact-info p{ margin-bottom:10px; }
+
+@media(max-width:768px){ header h1{ font-size:1.7rem; }
+
+nav a{
+    padding:12px;
+    font-size:14px;
+}
+
+} </style>
+
 </head>
-<body>
-
-<header>
+<body><header>
     <h1>Certificate Mechanical Production Course</h1>
-    <p>Practical notes, exercises, and CNC machines gallery</p>
-</header>
-
-<nav>
-    <a onclick="openTab(event, 'Home')">Home</a>
-    <a onclick="openTab(event, 'CNC')">CNC Machines</a>
-    <a onclick="openTab(event, 'Units')">Production Units</a>
-    <a onclick="openTab(event, 'Notes')">Course Notes</a>
-    <a onclick="openTab(event, 'Contact')">Contact</a>
-</nav>
-
-<section id="Home" class="tabcontent">
-    <h2>Welcome</h2>
-    <p>This website is designed for learners pursuing a certificate-level course in mechanical production. Navigate the tabs to explore CNC machines, workshop units, practical notes, and exercises.</p>
-</section>
-
-<section id="CNC" class="tabcontent">
-    <h2>CNC Machines</h2>
-    <p>Certificate-level learners are introduced to CNC machines for basic milling, drilling, and turning tasks.</p>
-    <ul>
-        <li><strong>Parts:</strong> Spindle, Bed, Tool Holder, Axis Motors, Control Panel</li>
-        <li><strong>Safety:</strong> Wear PPE and avoid moving parts</li>
-    </ul>
-    <img src="cnc_machine_1.jpg" alt="CNC Lathe Machine">
-    <img src="cnc_machine_2.jpg" alt="CNC Milling Machine">
-</section>
-
-<section id="Units" class="tabcontent">
+    <p>Mechanical Production Units, CNC Machines, Welding Notes and Practical Exercises</p>
+</header><nav>
+    <a href="#home">Home</a>
+    <a href="#units">Units</a>
+    <a href="#cnc">CNC Machines</a>
+    <a href="#notes">Notes</a>
+    <a href="#contact">Contact</a>
+</nav><section class="hero" id="home">
+    <h2>Welcome To Mechanical Production Learning Website</h2>
+    <p>
+        This website is designed for students pursuing a Certificate in Mechanical Production.
+        It contains all major production units, workshop practicals, CNC machine information,
+        welding notes, machining operations, fabrication techniques and workshop safety.
+    </p>
+</section><div class="container"><section class="card" id="units">
     <h2>Mechanical Production Units</h2>
 
-    <button class="collapsible">Workshop Safety & Practices</button>
-    <div class="content">
-        <ul>
-            <li>Use PPE (helmet, gloves, goggles, apron)</li>
-            <li>Fire safety and first aid</li>
-            <li>Maintain a clean and organized workshop</li>
-        </ul>
-    </div>
+    <div class="grid">
 
-    <button class="collapsible">Hand Tools & Measuring Instruments</button>
-    <div class="content">
-        <ul>
-            <li>Vernier caliper, micrometer, steel rule</li>
-            <li>Marking tools: Scriber, Punch</li>
-            <li>Basic hand tools: Hammers, screwdrivers, pliers</li>
-        </ul>
-    </div>
+        <div class="unit-box">
+            <h3>1. Workshop Safety & Practices</h3>
+            <ul>
+                <li>Use of PPE</li>
+                <li>Workshop cleanliness</li>
+                <li>First aid and fire safety</li>
+                <li>Safe machine operation</li>
+            </ul>
+        </div>
 
-    <button class="collapsible">Fitting</button>
-    <div class="content">
-        <ul>
-            <li>Assembly of mechanical components</li>
-            <li>Filing, cutting, drilling</li>
-            <li>Practical: Assemble a simple flange using a butt joint</li>
-        </ul>
-    </div>
+        <div class="unit-box">
+            <h3>2. Hand Tools & Measuring</h3>
+            <ul>
+                <li>Micrometer</li>
+                <li>Vernier caliper</li>
+                <li>Steel rule</li>
+                <li>Hammers and pliers</li>
+            </ul>
+        </div>
 
-    <button class="collapsible">Welding</button>
-    <div class="content">
-        <ul>
-            <li>Arc Welding (SMAW / Stick)</li>
-            <li>Gas Welding (Oxy-acetylene)</li>
-            <li>Common joints: Butt, Lap, Tee, Corner</li>
-            <li>Practical: Single pass butt weld on 6 mm mild steel using E6013</li>
-        </ul>
-    </div>
+        <div class="unit-box">
+            <h3>3. Fitting</h3>
+            <ul>
+                <li>Filing and cutting</li>
+                <li>Drilling operations</li>
+                <li>Tapping and threading</li>
+                <li>Assembly of components</li>
+            </ul>
+        </div>
 
-    <button class="collapsible">Machining</button>
-    <div class="content">
-        <ul>
-            <li>Lathe operations: Turning, Facing, Drilling</li>
-            <li>Milling basics</li>
-            <li>Practical: Turn a mild steel rod to 20 mm diameter</li>
-        </ul>
-    </div>
+        <div class="unit-box">
+            <h3>4. Arc Welding</h3>
+            <ul>
+                <li>SMAW / Stick welding</li>
+                <li>Electrode selection</li>
+                <li>Welding joints</li>
+                <li>Slag removal</li>
+            </ul>
+        </div>
 
-    <button class="collapsible">Sheet Metal Work / Fabrication</button>
-    <div class="content">
-        <ul>
-            <li>Cutting, bending, shaping sheet metal</li>
-            <li>Practical: Fabricate a simple sheet metal box</li>
-        </ul>
+        <div class="unit-box">
+            <h3>5. Gas Welding</h3>
+            <ul>
+                <li>Oxy-acetylene setup</li>
+                <li>Gas flame adjustment</li>
+                <li>Welding and brazing</li>
+                <li>Safety procedures</li>
+            </ul>
+        </div>
+
+        <div class="unit-box">
+            <h3>6. Machining</h3>
+            <ul>
+                <li>Lathe machine operations</li>
+                <li>Turning and facing</li>
+                <li>Drilling and boring</li>
+                <li>Grinding basics</li>
+            </ul>
+        </div>
+
+        <div class="unit-box">
+            <h3>7. Sheet Metal Work</h3>
+            <ul>
+                <li>Cutting sheet metal</li>
+                <li>Bending and folding</li>
+                <li>Riveting</li>
+                <li>Fabrication of simple parts</li>
+            </ul>
+        </div>
+
+        <div class="unit-box">
+            <h3>8. CNC Introduction</h3>
+            <ul>
+                <li>Introduction to CNC</li>
+                <li>Machine control panel</li>
+                <li>Basic G-codes</li>
+                <li>Machine safety</li>
+            </ul>
+        </div>
+
+        <div class="unit-box">
+            <h3>9. Maintenance Practices</h3>
+            <ul>
+                <li>Machine lubrication</li>
+                <li>Workshop maintenance</li>
+                <li>Tool storage</li>
+                <li>Machine inspection</li>
+            </ul>
+        </div>
+
     </div>
 </section>
 
-<section id="Notes" class="tabcontent">
+<section class="card" id="cnc">
+    <h2>CNC Machines Gallery</h2>
+
+    <div class="machine-gallery">
+
+        <div class="machine">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?q=80&w=1200&auto=format&fit=crop" alt="CNC Lathe">
+            <h3>CNC Lathe Machine</h3>
+            <p>
+                Used for turning cylindrical metal parts with high precision.
+                Common operations include facing, turning and threading.
+            </p>
+        </div>
+
+        <div class="machine">
+            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?q=80&w=1200&auto=format&fit=crop" alt="CNC Milling Machine">
+            <h3>CNC Milling Machine</h3>
+            <p>
+                Used for cutting and shaping metal using rotating cutters controlled by computer programs.
+            </p>
+        </div>
+
+        <div class="machine">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1200&auto=format&fit=crop" alt="Welding Machine">
+            <h3>Arc Welding Machine</h3>
+            <p>
+                Arc welding machines are used to join metal pieces using electric current and electrodes.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="card" id="notes">
     <h2>Certificate Course Notes</h2>
-    <button class="collapsible">Arc Welding</button>
-    <div class="content">
-        <p>Maintain electrode angle 75°, current 90 A, voltage 22 V. Observe bead quality, penetration, and defects. Remove slag properly.</p>
+
+    <div class="notes-box">
+        <h3>Arc Welding Notes</h3>
+        <p>
+            Arc welding is a process that uses electric current to generate heat and join metals.
+            The commonly used electrode for beginners is E6013. Important welding parameters include current,
+            voltage, electrode angle and travel speed. Common weld joints include butt, lap, tee and corner joints.
+            Safety equipment such as gloves, welding helmets and aprons must always be used.
+        </p>
     </div>
 
-    <button class="collapsible">Fitting</button>
-    <div class="content">
-        <p>Measure, cut, and assemble metal parts. Ensure proper alignment and tolerances.</p>
+    <div class="notes-box">
+        <h3>Fitting Notes</h3>
+        <p>
+            Fitting involves assembling mechanical parts using hand tools. Students learn filing,
+            cutting, drilling, tapping and marking out. Accuracy and measurement are important in fitting work.
+        </p>
     </div>
 
-    <button class="collapsible">Machining</button>
-    <div class="content">
-        <p>Use lathe and milling machines for simple operations. Follow correct cutting speed, feed, and safety precautions.</p>
+    <div class="notes-box">
+        <h3>Machining Notes</h3>
+        <p>
+            Machining operations are performed using machines such as lathes, drilling machines and grinders.
+            Students learn turning, facing, boring and drilling operations while observing machine safety.
+        </p>
     </div>
 
-    <button class="collapsible">Sheet Metal Work</button>
-    <div class="content">
-        <p>Cut, bend, and assemble sheet metal accurately. Practice soldering, riveting, and forming simple shapes.</p>
+    <div class="notes-box">
+        <h3>Sheet Metal Notes</h3>
+        <p>
+            Sheet metal work involves cutting, bending and forming metal sheets into useful products.
+            Common tools include snips, hammers and folding bars.
+        </p>
+    </div>
+
+    <div class="notes-box">
+        <h3>CNC Notes</h3>
+        <p>
+            CNC stands for Computer Numerical Control. CNC machines use computer programs to automate machining operations.
+            Basic G-codes are used to control movement and machining paths.
+        </p>
+    </div>
+
+</section>
+
+<section class="card" id="contact">
+    <h2>Contact Information</h2>
+
+    <div class="contact-info">
+        <p><strong>WhatsApp:</strong> 0734208783</p>
+        <p><strong>Course:</strong> Certificate in Mechanical Production</p>
+        <p><strong>Specialization:</strong> Welding, Machining, Fabrication and CNC</p>
+        <p><strong>Website Type:</strong> GitHub Pages Ready</p>
     </div>
 </section>
 
-<section id="Contact" class="tabcontent">
-    <h2>Contact / About</h2>
-    <p><strong>Instructor:</strong> Mr. Kamau<br>
-       <strong>Email:</strong> instructor@example.com<br>
-       <strong>Phone:</strong> +254 700 000 000<br>
-       <strong>WhatsApp:</strong> +254 734 208 783<br>
-       <strong>Workshop Location:</strong> Mechanical Production Lab, XYZ Technical Institute</p>
-</section>
-
-<!-- WhatsApp Floating Button -->
-<a href="https://wa.me/254734208783" target="_blank" class="whatsapp-button">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" />
-</a>
-
-<footer>
-    <p>&copy; 2026 Certificate Mechanical Production Course. All rights reserved.</p>
-</footer>
-
-<script>
-    // Tabs
-    function openTab(evt, tabName) {
-        var i, tab
+</div><a href="https://wa.me/254734208783" target="_blank" class="whatsapp-button">
+    <i class="fab fa-whatsapp"></i>
+</a><footer>
+    <p>© 2026 Certificate Mechanical Production Website | Built for Learning & Practical Training</p>
+</footer></body>
+    </html>
